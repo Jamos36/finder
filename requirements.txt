@@ -1,0 +1,11 @@
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pydantic-ai-slim[openai]==2.79.0
+scikit-learn==1.9.1
+numpy==2.5.5
+joblib==1.6.0
+threadpoolctl==3.8.0
+httpx==0.29.0

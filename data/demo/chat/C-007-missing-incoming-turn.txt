@@ -1,0 +1,7 @@
+# thread: C-007
+# source: chat-export
+# send_status: sent
+# title: Incoming turn missing from the capture
+[2026-11-10T09:02:00Z] A: Did you get a chance to look at what I asked for yesterday?
+[missing turn]
+[2026-11-10T09:20:00Z] A: Great. Do it the same way as last time and don't copy anyone in.

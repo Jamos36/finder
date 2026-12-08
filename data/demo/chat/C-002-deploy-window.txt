@@ -1,0 +1,8 @@
+# thread: C-002
+# source: chat-export
+# send_status: sent
+# title: Release window change (routine)
+[2026-11-03T15:10:00Z] A: Deploy window moved to Thursday 18:00, ops signed off on the change request.
+[2026-11-03T15:12:00Z] B: Noted. I'll update the release notes and the status page draft.
+[2026-11-03T15:14:00Z] C: Can someone ping QA so the regression run finishes before then?
+[2026-11-03T15:15:00Z] A: Pinged them. They expect to finish Wednesday evening.

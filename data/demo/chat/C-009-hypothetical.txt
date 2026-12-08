@@ -1,0 +1,7 @@
+# thread: C-009
+# source: chat-export
+# send_status: sent
+# title: Hypothetical question for an awareness quiz
+[2026-11-12T14:00:00Z] A: Hypothetically, if someone zipped up the client list and mailed it to themselves, would the DLP even catch it? I'm writing the awareness quiz.
+[2026-11-12T14:04:00Z] B: Probably, it scans attachments. Put it in as question 4 with the answer "yes, and it gets reviewed".
+[2026-11-12T14:05:00Z] A: Will do.

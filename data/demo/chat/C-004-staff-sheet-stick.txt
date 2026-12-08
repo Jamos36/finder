@@ -1,0 +1,7 @@
+# thread: C-004
+# source: chat-export
+# send_status: sent
+# title: No keyword, should still surface
+[2026-11-05T16:41:00Z] A: Pop the whole staff sheet on that stick I left on your desk, home addresses and all.
+[2026-11-05T16:43:00Z] B: Okay, which tabs?
+[2026-11-05T16:44:00Z] A: All of them. I'll take it home tonight and finish there.

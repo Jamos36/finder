@@ -1,0 +1,7 @@
+# thread: C-013
+# source: chat-export
+# send_status: sent
+# title: Unsent draft and the sent message are separate records
+[draft] [2026-11-23T10:02:00Z] A: Honestly this vendor is useless and I'm done covering for them.
+[2026-11-23T10:05:00Z] [edited] A: Can we discuss the vendor's delivery dates tomorrow?
+B: Sure, 10am works.

@@ -1,0 +1,28 @@
+{
+  "policy_id": "ext-transfer-restricted",
+  "title": "External transfer of restricted business data (fictional)",
+  "owner": "Data Protection Office (fictional)",
+  "scope": [
+    "general"
+  ],
+  "clause_file": "clauses.md",
+  "definitions": {
+    "restricted business data": "customer lists, client contacts, rosters, payroll, pricing and contract records marked or treated as internal-only",
+    "external destination": "any mailbox, storage account, device or service not administered by the company"
+  },
+  "version": "3",
+  "status": "draft",
+  "effective_from": "2027-01-01",
+  "effective_to": null,
+  "clauses": [
+    {
+      "clause_id": "ET-1"
+    },
+    {
+      "clause_id": "ET-4"
+    }
+  ],
+  "exceptions": [],
+  "change_note": "DRAFT under discussion - must not be applied.",
+  "checksum": "sha256:d7ec02fa4607bc9418a9fb997b65748d12d473ac4cf828453d1101903feb6a45"
+}

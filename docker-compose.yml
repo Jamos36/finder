@@ -1,0 +1,35 @@
+services:
+  comms-triage:
+    build: .
+    image: comms-triage:latest
+    container_name: comms-triage
+    ports:
+      - "8020:8020"
+    volumes:
+      - comms-triage-data:/app/var
+      # Empty-policy mode: mount an empty folder over the bundled policies.
+      # - ./empty-policies:/app/policies:ro
+    environment:
+      DATA_DIR: /app/var
+      POLICY_DIR: /app/policies
+      # Analyst -> allowed access scopes, as a JSON object. Analysts not listed get
+      # only "general". analyst1 cannot open the restricted-hr demo thread; analyst2 can.
+      ANALYST_SCOPES: '{"analyst2": ["general", "restricted-hr"]}'
+      # Optional LLM for review cards (Pydantic AI). Unset = disabled: cards use the
+      # extractive fallback. LLM_MODEL is a Pydantic AI model string.
+      # LLM_MODEL: ollama:llama3.1
+      # LLM_TIMEOUT: "20"
+      # WARNING: hosted (non-local) providers send conversation text off this machine.
+      # They are refused unless you set this to true with an approved endpoint (PRD §11).
+      # LLM_ALLOW_HOSTED: "false"
+      # Legacy Ollama settings (still supported). Ollama runs on the host:
+      # OLLAMA_URL: http://host.docker.internal:11434
+      # OLLAMA_MODEL: llama3.1
+      # OLLAMA_TIMEOUT: "20"
+    # Needed on Linux so the container can reach Ollama on the host:
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  comms-triage-data:

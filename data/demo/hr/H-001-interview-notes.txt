@@ -1,0 +1,8 @@
+# thread: H-001
+# scope: restricted-hr
+# source: hr-case-chat
+# send_status: sent
+# title: Restricted HR thread (analyst1 is not allowed to open it)
+[2026-11-24T16:30:00Z] D: Forward the interview notes for case 88 to my personal email so I can work on them this weekend.
+[2026-11-24T16:34:00Z] E: They're in the case system. Can you use the VPN instead?
+[2026-11-24T16:35:00Z] D: VPN never works from home. Just forward them, it's fine.

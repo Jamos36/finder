@@ -1,0 +1,5 @@
+# source: chat-export
+# no thread header on purpose: thread id is derived from the file name
+A: Is room 4B free at 2?
+?: It's booked until 3. Try 4C.
+A: Thanks, grabbing 4C.

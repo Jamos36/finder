@@ -1,0 +1,6 @@
+# thread: C-003
+# source: chat-export
+# send_status: sent
+# title: PRD illustrative card - request refused by the second speaker
+[2026-11-04T09:14:00Z] A: Send the roster to my private inbox.
+[2026-11-04T09:15:00Z] B: I won't. Use the approved portal.

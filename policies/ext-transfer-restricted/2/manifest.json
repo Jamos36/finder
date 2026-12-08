@@ -1,0 +1,33 @@
+{
+  "policy_id": "ext-transfer-restricted",
+  "title": "External transfer of restricted business data (fictional)",
+  "owner": "Data Protection Office (fictional)",
+  "scope": [
+    "general"
+  ],
+  "clause_file": "clauses.md",
+  "definitions": {
+    "restricted business data": "customer lists, client contacts, rosters, payroll, pricing and contract records marked or treated as internal-only",
+    "external destination": "any mailbox, storage account, device or service not administered by the company"
+  },
+  "version": "2",
+  "status": "approved",
+  "effective_from": "2026-07-01",
+  "effective_to": null,
+  "clauses": [
+    {
+      "clause_id": "ET-1"
+    },
+    {
+      "clause_id": "ET-2"
+    },
+    {
+      "clause_id": "ET-3"
+    }
+  ],
+  "exceptions": [],
+  "approved_by": "Data Protection Office (fictional)",
+  "approved_on": "2026-06-20",
+  "change_note": "PartnerDrop portal exception EX-1 revoked; the portal is now an external destination.",
+  "checksum": "sha256:6b5407ae5eb9cefd670f227e3db6487381e60c80b1232ec203224fb7920ca9b8"
+}

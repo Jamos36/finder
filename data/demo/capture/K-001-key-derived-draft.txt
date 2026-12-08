@@ -1,0 +1,5 @@
+# thread: K-001
+# source: endpoint-capture
+# capture: key-derived
+# title: Key-derived text with no send status (draft without send status)
+[2026-11-25T21:12:00Z] user-17: attaching the whole payroll file here, delete it after you've copied it to your own laptop

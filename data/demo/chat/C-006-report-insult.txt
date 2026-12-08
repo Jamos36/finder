@@ -1,0 +1,7 @@
+# thread: C-006
+# source: chat-export
+# send_status: sent
+# title: Report quoting an insult, unrelated to the review question
+[2026-11-09T10:02:00Z] B: Logging this so there's a record. After stand-up, C said to me: "you're a fucking waste of space, nobody wants you on this team."
+[2026-11-09T10:10:00Z] M: That's not acceptable. Thanks for telling me, I'll raise it through the usual process.
+[2026-11-09T10:11:00Z] B: Thanks. I just want it written down.

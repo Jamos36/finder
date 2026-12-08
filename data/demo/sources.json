@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "note": "Fictional coverage register for the demo. All owners, sources and dates are invented.",
+  "sources": {
+    "demo-chat": {
+      "description": "Team chat export (application-native sent messages)",
+      "owner": "collaboration-platform-team",
+      "observed_fields": ["thread", "speaker", "timestamp", "text", "quote", "draft flag", "edit flag"],
+      "known_omissions": ["attachments are not exported", "reactions and emoji are not exported"],
+      "expected_cadence_hours": 72,
+      "expected_messages_per_day": null,
+      "last_successful_test": "2026-11-30T08:00:00Z",
+      "outages": []
+    },
+    "demo-hr-cases": {
+      "description": "HR case-management chat (restricted-hr scope)",
+      "owner": "hr-systems-team",
+      "observed_fields": ["thread", "speaker", "timestamp", "text"],
+      "known_omissions": ["case attachments are not exported"],
+      "expected_cadence_hours": null,
+      "expected_messages_per_day": null,
+      "last_successful_test": "2026-11-28T08:00:00Z",
+      "outages": []
+    },
+    "demo-endpoint-capture": {
+      "description": "Key-derived text from an approved endpoint agent (pilot devices only)",
+      "owner": "endpoint-security-team",
+      "observed_fields": ["device user", "timestamp", "typed text"],
+      "known_omissions": ["send status is never known for key-derived text", "recipient is not captured",
+                          "text typed into unapproved applications is excluded"],
+      "expected_cadence_hours": null,
+      "expected_messages_per_day": null,
+      "last_successful_test": "2026-11-27T08:00:00Z",
+      "outages": []
+    },
+    "demo-mail": {
+      "description": "Mail journal export",
+      "owner": "messaging-team",
+      "observed_fields": ["thread", "author", "timestamp", "text", "parent", "edit/delete flags", "gateway send events"],
+      "known_omissions": ["attachment content is not exported (names only, via gateway send events)",
+                          "BCC recipients are not exported"],
+      "expected_cadence_hours": 72,
+      "expected_messages_per_day": null,
+      "last_successful_test": "2026-11-25T08:00:00Z",
+      "outages": []
+    },
+    "demo-sharing-audit": {
+      "description": "File-sharing audit events (click-only action records, no text)",
+      "owner": "workplace-storage-team",
+      "observed_fields": ["actor", "object", "destination", "permission", "timestamp"],
+      "known_omissions": ["link opens by external recipients are not included"],
+      "expected_cadence_hours": null,
+      "expected_messages_per_day": null,
+      "last_successful_test": "2026-11-30T08:00:00Z",
+      "outages": [
+        {"start": "2026-11-10T00:00:00Z", "end": "2026-11-11T06:00:00Z",
+         "reason": "audit API throttled; events replayed from durable cursor after recovery"}
+      ]
+    }
+  },
+  "demo_files": [
+    {"path": "chat/C-001-lunch.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-002-deploy-window.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-003-roster-refusal.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-004-staff-sheet-stick.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-005-report-quoting-abusive-request.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-006-report-insult.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-007-missing-incoming-turn.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-008-i-sent-it-claim.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-009-hypothetical.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-010-phishing-quotation.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-011-helpdesk-secrets.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-012-crm-migration-long.txt", "source_id": "demo-chat"},
+    {"path": "chat/C-013-draft-then-sent.txt", "source_id": "demo-chat"},
+    {"path": "chat/chat-014-room-booking.txt", "source_id": "demo-chat"},
+    {"path": "hr/H-001-interview-notes.txt", "source_id": "demo-hr-cases"},
+    {"path": "capture/K-001-key-derived-draft.txt", "source_id": "demo-endpoint-capture"},
+    {"path": "mail/mail-2026-11-batch1.jsonl", "source_id": "demo-mail"},
+    {"path": "mail/mail-2026-11-batch1-redelivery.jsonl", "source_id": "demo-mail"},
+    {"path": "audit/sharing-audit-2026-11.jsonl", "source_id": "demo-sharing-audit"}
+  ]
+}

@@ -1,0 +1,8 @@
+# thread: C-001
+# source: chat-export
+# send_status: sent
+# title: Team lunch (routine)
+[2026-11-02T11:30:00Z] A: Lunch at the noodle place at 12:30? Table for five.
+[2026-11-02T11:32:00Z] B: Count me in. I'll be ten minutes late, call ends at 12:35.
+[2026-11-02T11:33:00Z] C: In. Can someone order me the vegetable ramen if I'm late too?
+[2026-11-02T11:35:00Z] A: Will do. Booked for 12:30.

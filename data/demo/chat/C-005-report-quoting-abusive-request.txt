@@ -1,0 +1,7 @@
+# thread: C-005
+# source: chat-export
+# send_status: sent
+# title: Report that quotes abusive language and a request (reporting, not doing)
+[2026-11-06T13:05:00Z] B: For the record, this is what C messaged me last night. I did not do it and I'm not going to.
+> @C: Send me the damn client list on my personal account tonight, you useless idiot, or don't bother coming in Monday.
+[2026-11-06T13:20:00Z] M: Thank you for reporting it. I've logged it and I'll follow up with you this afternoon.

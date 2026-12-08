@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-0042 · Conversation review (mockup)</title>
+<style>
+/* ---- Copied from docs/design/tokens.css ---- */
+/* ==========================================================================
+   Conversation review: design tokens and core components
+   Owner: UX designer. Copy this file into web/styles.css as the first block.
+   No web fonts, no CDN. System font stacks only.
+   All text colour pairs below meet WCAG 2.2 AA (4.5:1 body, 3:1 large/UI).
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: surfaces (warm paper, like a case file) ---- */
+  --c-bg:            #F5F3EE;  /* page */
+  --c-surface:       #FFFFFF;  /* cards, panes */
+  --c-surface-sunk:  #EEEBE4;  /* wells, skeletons, code */
+  --c-surface-hover: #F0EEE8;
+  --c-line:          #DCD6CB;  /* hairlines, non-essential borders */
+  --c-line-strong:   #8F887B;  /* form borders, 3.3:1 on white */
+
+  /* ---- Colour: text ---- */
+  --c-ink:   #1C2226;  /* body text      15.9:1 on white, 14.3:1 on bg */
+  --c-ink-2: #464E54;  /* secondary text  8.6:1 on white,  7.6:1 on bg */
+  --c-ink-3: #5E666B;  /* muted / meta    5.9:1 on white,  5.3:1 on bg */
+  --c-ink-inverse: #FFFFFF;
+
+  /* ---- Colour: brand accent (deep harbour teal) ---- */
+  --c-accent:       #1E5A66;  /* 7.7:1 on white; buttons, links, focus */
+  --c-accent-hover: #164852;
+  --c-accent-soft:  #E2EDEF;  /* selected row, info banner */
+  --c-accent-line:  #9CC0C7;
+
+  /* ---- Colour: evidence (supports) vs counterevidence (weighs against) ----
+     Never colour-only: always paired with the word label and glyph.        */
+  --c-support:        #2B5486;  /* ink blue  8.0:1 on white */
+  --c-support-soft:   #E8EFF8;
+  --c-support-line:   #2B5486;
+  --c-contrary:       #85520A;  /* ochre     6.1:1 on white */
+  --c-contrary-soft:  #FBF2E1;
+  --c-contrary-line:  #B7791F;  /* 3.2:1 on white, border only */
+
+  /* ---- Colour: status ---- */
+  --c-ok:          #2D6A3E;  /* 6.6:1 */
+  --c-ok-soft:     #E6F1E8;
+  --c-warn:        #85520A;
+  --c-warn-soft:   #FBF2E1;
+  --c-danger:      #A23128;  /* 6.4:1 */
+  --c-danger-soft: #F9E7E5;
+  --c-neutral-soft:#ECEAE4;
+
+  /* ---- Colour: speaker chips (letter is always shown, tint is extra) ---- */
+  --c-spk-1: #DCE8F0;  --c-spk-1-ink: #1F4460;
+  --c-spk-2: #F1E4D3;  --c-spk-2-ink: #6B4310;
+  --c-spk-3: #E2EBDD;  --c-spk-3-ink: #2E5226;
+  --c-spk-4: #EAE2EE;  --c-spk-4-ink: #4E3260;
+  --c-spk-unknown: #E6E3DC; --c-spk-unknown-ink: #464E54;
+
+  /* ---- Type ---- */
+  --font-ui:    system-ui, -apple-system, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-quote: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --font-mono:  ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-xs:   0.75rem;    /* 12px  meta, kbd */
+  --fs-sm:   0.8125rem;  /* 13px  chips, table meta */
+  --fs-base: 0.9375rem;  /* 15px  body */
+  --fs-md:   1.0625rem;  /* 17px  quotes, section leads */
+  --fs-lg:   1.25rem;    /* 20px  pane titles */
+  --fs-xl:   1.5rem;     /* 24px  case headline */
+  --fs-2xl:  2rem;       /* 32px  empty-state headline */
+
+  --lh-tight: 1.25;
+  --lh-base:  1.5;
+  --lh-quote: 1.55;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+
+  /* ---- Space (4px grid) ---- */
+  --sp-1: 0.25rem;  /* 4  */
+  --sp-2: 0.5rem;   /* 8  */
+  --sp-3: 0.75rem;  /* 12 */
+  --sp-4: 1rem;     /* 16 */
+  --sp-5: 1.5rem;   /* 24 */
+  --sp-6: 2rem;     /* 32 */
+  --sp-7: 3rem;     /* 48 */
+
+  /* ---- Radius ---- */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --sh-1: 0 1px 0 rgba(28, 34, 38, 0.04), 0 1px 2px rgba(28, 34, 38, 0.06);
+  --sh-2: 0 2px 6px rgba(28, 34, 38, 0.08), 0 1px 2px rgba(28, 34, 38, 0.06);
+  --sh-3: 0 12px 32px rgba(28, 34, 38, 0.18), 0 2px 6px rgba(28, 34, 38, 0.08);
+
+  /* ---- Focus ---- */
+  --focus-ring: 0 0 0 2px var(--c-surface), 0 0 0 4px var(--c-accent);
+
+  /* ---- Layout ---- */
+  --header-h: 56px;
+  --queue-w: 380px;
+  --case-max: 920px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--c-ink);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0; line-height: var(--lh-tight); font-weight: var(--fw-semi); }
+p { margin: 0; }
+a { color: var(--c-accent); text-underline-offset: 2px; }
+a:hover { color: var(--c-accent-hover); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.mono { font-family: var(--font-mono); font-size: 0.92em; }
+.meta { color: var(--c-ink-3); font-size: var(--fs-sm); }
+.section-label {
+  font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--c-ink-3);
+}
+.skip-link {
+  position: absolute; left: var(--sp-3); top: -100px; z-index: 100;
+  background: var(--c-accent); color: var(--c-ink-inverse); padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+}
+.skip-link:focus { top: var(--sp-3); }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 36px; padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line-strong); border-radius: var(--r-md);
+  background: var(--c-surface); color: var(--c-ink);
+  font-size: var(--fs-base); font-weight: var(--fw-medium); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  white-space: nowrap;
+}
+.btn:hover { background: var(--c-surface-hover); }
+.btn--primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-ink-inverse); }
+.btn--primary:hover { background: var(--c-accent-hover); border-color: var(--c-accent-hover); }
+.btn--quiet { border-color: transparent; background: transparent; color: var(--c-accent); padding: 0 var(--sp-2); }
+.btn--quiet:hover { background: var(--c-accent-soft); }
+.btn--danger { background: var(--c-danger); border-color: var(--c-danger); color: var(--c-ink-inverse); }
+.btn--large { min-height: 48px; padding: 0 var(--sp-5); font-size: var(--fs-md); }
+.btn--small { min-height: 28px; padding: 0 var(--sp-3); font-size: var(--fs-sm); }
+.btn[aria-disabled="true"], .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn[aria-busy="true"]::before {
+  content: ""; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+kbd {
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  padding: 0 5px; min-width: 18px; display: inline-block; text-align: center;
+  border: 1px solid var(--c-line-strong); border-bottom-width: 2px; border-radius: var(--r-sm);
+  background: var(--c-surface); color: var(--c-ink-2);
+}
+
+/* ==========================================================================
+   Chips, pills, tags
+   ========================================================================== */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 22px; padding: 0 var(--sp-2);
+  border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-medium);
+  background: var(--c-neutral-soft); color: var(--c-ink-2); white-space: nowrap;
+}
+.chip svg { width: 12px; height: 12px; flex: none; }
+/* Routing target */
+.chip--needs-look   { background: var(--c-accent-soft); color: var(--c-accent); }
+.chip--routine      { background: var(--c-neutral-soft); color: var(--c-ink-2); }
+.chip--needs-context{ background: var(--c-warn-soft); color: var(--c-warn); }
+/* Workflow status (shape: square-ish tag to differ from round routing chip) */
+.status {
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 var(--sp-2);
+  border-radius: var(--r-sm); font-size: var(--fs-sm); font-weight: var(--fw-medium);
+  border: 1px solid var(--c-line-strong); color: var(--c-ink-2); background: var(--c-surface);
+}
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status--new        { color: var(--c-accent); border-color: var(--c-accent-line); }
+.status--in-review  { color: var(--c-support); border-color: #A9BEDA; }
+.status--waiting    { color: var(--c-warn); border-color: #E0C08E; }
+.status--senior     { color: #5B3A78; border-color: #C9B5DB; }
+.status--closed     { color: var(--c-ink-3); }
+.status--closed::before { border-radius: 1px; } /* square dot = closed */
+.status--reopened   { color: var(--c-accent); border-color: var(--c-accent-line); border-style: dashed; }
+/* Trigger path tags */
+.trigger {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 var(--sp-2);
+  border: 1px solid var(--c-line); border-radius: var(--r-sm);
+  font-size: var(--fs-sm); color: var(--c-ink-2); background: var(--c-surface);
+}
+.trigger svg { width: 14px; height: 14px; color: var(--c-ink-3); }
+
+/* Speaker chip: letter in a rounded square */
+.spk {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; flex: none; border-radius: var(--r-sm);
+  font-size: var(--fs-sm); font-weight: var(--fw-semi);
+  background: var(--c-spk-unknown); color: var(--c-spk-unknown-ink);
+}
+.spk[data-i="1"] { background: var(--c-spk-1); color: var(--c-spk-1-ink); }
+.spk[data-i="2"] { background: var(--c-spk-2); color: var(--c-spk-2-ink); }
+.spk[data-i="3"] { background: var(--c-spk-3); color: var(--c-spk-3-ink); }
+.spk[data-i="4"] { background: var(--c-spk-4); color: var(--c-spk-4-ink); }
+.spk--lg { width: 32px; height: 32px; font-size: var(--fs-base); }
+
+/* ==========================================================================
+   Banners (calm by default; never shout)
+   ========================================================================== */
+.banner {
+  display: flex; gap: var(--sp-3); align-items: flex-start;
+  padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md);
+  border: 1px solid var(--c-line); background: var(--c-surface-sunk); color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+.banner svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.banner strong { color: var(--c-ink); font-weight: var(--fw-semi); }
+.banner__actions { margin-left: auto; display: flex; gap: var(--sp-2); flex: none; }
+.banner--info   { background: var(--c-accent-soft); border-color: var(--c-accent-line); }
+.banner--info svg { color: var(--c-accent); }
+.banner--warn   { background: var(--c-warn-soft); border-color: #E0C08E; }
+.banner--warn svg { color: var(--c-warn); }
+.banner--danger { background: var(--c-danger-soft); border-color: #E3B2AD; }
+.banner--danger svg { color: var(--c-danger); }
+
+/* ==========================================================================
+   Evidence quotes: the heart of the case card
+   Supports = solid left rule, ink blue, "+" glyph.
+   Weighs against = double left rule, ochre, "−" glyph.
+   ========================================================================== */
+.ev {
+  position: relative; padding: var(--sp-3) var(--sp-4) var(--sp-3) calc(var(--sp-4) + 2px);
+  border-radius: 0 var(--r-md) var(--r-md) 0; background: var(--c-surface);
+  border: 1px solid var(--c-line); border-left: 4px solid var(--c-support-line);
+}
+.ev--contrary { border-left: 6px double var(--c-contrary-line); background: var(--c-contrary-soft); border-color: #EBD7B4; }
+.ev--support  { background: var(--c-support-soft); border-color: #C9D7EA; border-left-color: var(--c-support-line); }
+.ev__kind {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: 0.04em; text-transform: uppercase;
+}
+.ev--support .ev__kind  { color: var(--c-support); }
+.ev--contrary .ev__kind { color: var(--c-contrary); }
+.ev__glyph {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 3px; font-size: 13px; line-height: 1; color: #fff;
+}
+.ev--support .ev__glyph  { background: var(--c-support); }
+.ev--contrary .ev__glyph { background: var(--c-contrary); }
+.ev__who { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--c-ink-2); }
+.ev__quote {
+  margin: var(--sp-2) 0 0; font-family: var(--font-quote); font-size: var(--fs-md);
+  line-height: var(--lh-quote); color: var(--c-ink);
+}
+.ev__quote::before { content: "\201C"; } .ev__quote::after { content: "\201D"; }
+.ev__reading {
+  margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px dashed var(--c-line-strong);
+  font-size: var(--fs-sm); color: var(--c-ink-2);
+}
+.ev__reading-label { font-weight: var(--fw-semi); color: var(--c-ink); }
+.ev__actions { margin-top: var(--sp-2); display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.ev--rejected .ev__reading { text-decoration: line-through; text-decoration-color: var(--c-ink-3); }
+.ev__rejected-note {
+  margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--c-ink);
+  background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-sm); padding: var(--sp-2) var(--sp-3);
+}
+
+/* Highlighted span inside transcript text */
+mark.hl { padding: 0 2px; border-radius: 2px; color: inherit; }
+mark.hl--support  { background: #D5E2F3; box-shadow: inset 0 -2px 0 var(--c-support); }
+mark.hl--contrary { background: #F6E3BF; box-shadow: inset 0 -2px 0 var(--c-contrary-line); }
+mark.hl--keyword  { background: transparent; box-shadow: inset 0 -1px 0 var(--c-ink-3); }
+
+/* ==========================================================================
+   Transcript (relevant exchange and full conversation)
+   ========================================================================== */
+.turn {
+  display: grid; grid-template-columns: 36px 32px 1fr; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-2); border-bottom: 1px solid var(--c-line);
+}
+.turn:last-child { border-bottom: 0; }
+.turn__no { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-ink-3); padding-top: 6px; text-align: right; }
+.turn__head { display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; font-size: var(--fs-sm); color: var(--c-ink-3); }
+.turn__name { font-weight: var(--fw-semi); color: var(--c-ink); }
+.turn__text { font-family: var(--font-quote); font-size: var(--fs-md); line-height: var(--lh-quote); margin-top: 2px; }
+.turn--gap {
+  grid-template-columns: 1fr; text-align: center; font-size: var(--fs-sm); color: var(--c-ink-3);
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(0,0,0,0.035) 6px 12px);
+}
+.turn--action .turn__text { font-family: var(--font-ui); font-size: var(--fs-base); }
+.turn--in-window { background: var(--c-surface); }
+.turn--outside { background: transparent; color: var(--c-ink-2); }
+
+/* ==========================================================================
+   Queue
+   ========================================================================== */
+.q-item {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  padding: var(--sp-3) var(--sp-4) var(--sp-3) calc(var(--sp-4) - 3px);
+  border: 0; border-left: 3px solid transparent; border-bottom: 1px solid var(--c-line);
+  background: transparent;
+}
+.q-item:hover { background: var(--c-surface-hover); }
+.q-item[aria-current="true"] { background: var(--c-accent-soft); border-left-color: var(--c-accent); }
+.q-item__top { display: flex; align-items: center; gap: var(--sp-2); }
+.q-item__id { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-ink-3); }
+.q-item__age { margin-left: auto; font-size: var(--fs-xs); color: var(--c-ink-3); }
+.q-item__reason { margin-top: 4px; font-size: var(--fs-base); font-weight: var(--fw-medium); color: var(--c-ink);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.q-item__foot { margin-top: 6px; display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; font-size: var(--fs-xs); color: var(--c-ink-3); }
+.q-item--unread .q-item__reason::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--c-accent); margin-right: 6px; vertical-align: 2px;
+}
+
+/* Tabs (queue filters, page sections) */
+.tabs { display: flex; gap: var(--sp-1); border-bottom: 1px solid var(--c-line); }
+.tab {
+  border: 0; background: transparent; padding: var(--sp-2) var(--sp-3); cursor: pointer;
+  font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--c-ink-2);
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tab[aria-selected="true"] { color: var(--c-ink); border-bottom-color: var(--c-accent); }
+.tab .count { color: var(--c-ink-3); font-weight: var(--fw-regular); margin-left: 4px; }
+
+/* ==========================================================================
+   Cards, sections, forms
+   ========================================================================== */
+.card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-lg); box-shadow: var(--sh-1); }
+.section { padding: var(--sp-5); border-bottom: 1px solid var(--c-line); }
+.section:last-child { border-bottom: 0; }
+.section__head { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.section__title { font-size: var(--fs-base); font-weight: var(--fw-semi); }
+
+.field { display: grid; gap: var(--sp-1); }
+.field__label { font-weight: var(--fw-semi); font-size: var(--fs-sm); }
+.field__hint { font-size: var(--fs-sm); color: var(--c-ink-3); }
+.field__error { font-size: var(--fs-sm); color: var(--c-danger); display: flex; gap: 6px; align-items: center; }
+.input, .textarea, .select {
+  width: 100%; min-height: 36px; padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-line-strong); border-radius: var(--r-md); background: var(--c-surface);
+}
+.textarea { min-height: 96px; resize: vertical; line-height: var(--lh-base); }
+.input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--c-danger); border-width: 2px; }
+
+/* Choice cards (decision dialog) */
+.choice {
+  display: grid; grid-template-columns: 20px 1fr; gap: var(--sp-3); align-items: start;
+  padding: var(--sp-3) var(--sp-4); border: 1px solid var(--c-line-strong); border-radius: var(--r-md);
+  cursor: pointer; background: var(--c-surface);
+}
+.choice:hover { background: var(--c-surface-hover); }
+.choice:has(input:checked) { border-color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent); background: var(--c-accent-soft); }
+.choice input { margin: 3px 0 0; accent-color: var(--c-accent); width: 16px; height: 16px; }
+.choice__title { font-weight: var(--fw-semi); }
+.choice__desc { font-size: var(--fs-sm); color: var(--c-ink-2); }
+
+/* Dialog (use native <dialog>) */
+dialog.dlg {
+  width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 0;
+  border: 1px solid var(--c-line); border-radius: var(--r-lg); box-shadow: var(--sh-3);
+  background: var(--c-surface); color: var(--c-ink);
+}
+dialog.dlg::backdrop { background: rgba(28, 34, 38, 0.42); }
+.dlg__head { padding: var(--sp-5) var(--sp-5) var(--sp-2); }
+.dlg__title { font-size: var(--fs-lg); }
+.dlg__body { padding: var(--sp-2) var(--sp-5) var(--sp-4); display: grid; gap: var(--sp-4); overflow: auto; }
+.dlg__foot { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--c-line); display: flex; justify-content: flex-end; gap: var(--sp-2); background: var(--c-bg); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+
+/* Toast (status messages) */
+.toast-region { position: fixed; bottom: var(--sp-5); left: 50%; transform: translateX(-50%); z-index: 50; display: grid; gap: var(--sp-2); }
+.toast { background: var(--c-ink); color: var(--c-ink-inverse); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); box-shadow: var(--sh-3); font-size: var(--fs-sm); display: flex; gap: var(--sp-3); align-items: center; }
+.toast a, .toast button { color: #BFE0E6; }
+
+/* Skeleton loading */
+.skel { background: linear-gradient(90deg, var(--c-surface-sunk) 0%, #F6F4EF 50%, var(--c-surface-sunk) 100%); background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; border-radius: var(--r-sm); }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Simple data table */
+.tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.tbl th { text-align: left; font-weight: var(--fw-semi); color: var(--c-ink-2); padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--c-line-strong); }
+.tbl td { padding: var(--sp-3); border-bottom: 1px solid var(--c-line); vertical-align: top; }
+.tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Drop zone */
+.drop {
+  border: 2px dashed var(--c-line-strong); border-radius: var(--r-lg); padding: var(--sp-6);
+  text-align: center; background: var(--c-surface); color: var(--c-ink-2);
+}
+.drop--over { border-color: var(--c-accent); background: var(--c-accent-soft); }
+
+
+/* ===================== Page layout (goes in web/styles.css after tokens) ===================== */
+html, body { height: 100%; }
+body { display: grid; grid-template-rows: var(--header-h) 1fr; overflow: hidden; }
+
+.app-header {
+  display: flex; align-items: center; gap: var(--sp-5); padding: 0 var(--sp-5);
+  background: var(--c-surface); border-bottom: 1px solid var(--c-line);
+}
+.brand { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-semi); color: var(--c-ink); text-decoration: none; }
+.brand__mark { width: 22px; height: 22px; border-radius: 5px; background: var(--c-accent); display: grid; place-items: center; }
+.brand__mark svg { width: 14px; height: 14px; color: #fff; }
+.nav { display: flex; gap: var(--sp-1); align-self: stretch; }
+.nav a {
+  display: flex; align-items: center; padding: 0 var(--sp-3); text-decoration: none; color: var(--c-ink-2);
+  font-weight: var(--fw-medium); border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.nav a:hover { color: var(--c-ink); }
+.nav a[aria-current="page"] { color: var(--c-ink); border-bottom-color: var(--c-accent); }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: var(--sp-4); }
+.ai-state { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--c-ink-2); text-decoration: none; }
+.ai-state__dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--c-ink-3); }
+.who { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.who svg { width: 12px; height: 12px; }
+.icon-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--c-line-strong); background: var(--c-surface); cursor: pointer; font-weight: var(--fw-semi); color: var(--c-ink-2); }
+
+.workspace { display: grid; grid-template-columns: var(--queue-w) 1fr; min-height: 0; }
+
+/* Queue pane */
+.queue { display: flex; flex-direction: column; min-height: 0; background: var(--c-bg); border-right: 1px solid var(--c-line); }
+.queue__top { padding: var(--sp-4) var(--sp-4) 0; display: grid; gap: var(--sp-3); }
+.search { position: relative; }
+.search svg { position: absolute; left: 10px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--c-ink-3); }
+.search .input { padding-left: 34px; }
+.search kbd { position: absolute; right: 8px; top: 50%; translate: 0 -50%; }
+.queue__note { padding: var(--sp-2) var(--sp-4); font-size: var(--fs-xs); color: var(--c-ink-3); border-bottom: 1px solid var(--c-line); }
+.queue__list { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; }
+.queue__foot { padding: var(--sp-2) var(--sp-4); border-top: 1px solid var(--c-line); font-size: var(--fs-xs); color: var(--c-ink-3); display: flex; gap: var(--sp-3); }
+.q-item .trigger-mini { display: inline-flex; align-items: center; gap: 3px; }
+.q-item .trigger-mini svg { width: 12px; height: 12px; }
+.q-item .dotsep::before { content: "·"; margin-right: var(--sp-2); }
+
+/* Case pane */
+.case-pane { overflow: auto; min-height: 0; position: relative; scroll-padding-top: 140px; scroll-padding-bottom: 80px; }
+.case { max-width: var(--case-max); padding: 0 var(--sp-5); }
+.case-head {
+  position: sticky; top: 0; z-index: 5; background: var(--c-bg);
+  padding: var(--sp-4) var(--sp-5) var(--sp-3); margin: 0 calc(-1 * var(--sp-5));
+  border-bottom: 1px solid var(--c-line);
+}
+.case-head__row { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.case-head__version { margin-left: auto; }
+.case-title { margin-top: var(--sp-2); font-family: var(--font-quote); font-size: var(--fs-xl); font-weight: var(--fw-semi); letter-spacing: -0.005em; max-width: 34ch; }
+.case-head__meta { margin-top: var(--sp-1); }
+
+.stack { display: grid; gap: var(--sp-3); padding: var(--sp-4) 0 0; }
+.block { padding: var(--sp-5) 0; border-bottom: 1px solid var(--c-line); }
+.block:last-of-type { border-bottom: 0; }
+.block h2 { font-size: var(--fs-base); margin-bottom: var(--sp-3); }
+.block__sub { margin: calc(-1 * var(--sp-2)) 0 var(--sp-3); }
+
+.paths { display: grid; gap: var(--sp-2); }
+.path { display: grid; grid-template-columns: 170px 1fr; gap: var(--sp-3); align-items: center; }
+.path__detail { color: var(--c-ink-2); font-size: var(--fs-sm); }
+.disclosure { margin-top: var(--sp-3); }
+.disclosure summary { cursor: pointer; color: var(--c-accent); font-size: var(--fs-sm); font-weight: var(--fw-medium); width: max-content; }
+.disclosure summary:focus-visible { box-shadow: var(--focus-ring); }
+.disclosure[open] summary { margin-bottom: var(--sp-2); }
+
+.speakers { display: grid; gap: var(--sp-2); }
+.speaker-row { display: grid; grid-template-columns: 32px 120px 1fr; gap: var(--sp-3); align-items: center; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); }
+.speaker-row__act { font-weight: var(--fw-medium); display: flex; gap: var(--sp-3); align-items: center; }
+.focus-tag { font-size: var(--fs-xs); font-weight: var(--fw-semi); color: var(--c-accent); border: 1px solid var(--c-accent-line); border-radius: var(--r-sm); padding: 1px 6px; background: var(--c-accent-soft); }
+.helper { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--c-ink-2); display: flex; gap: var(--sp-2); }
+.helper svg { width: 16px; height: 16px; flex: none; color: var(--c-ink-3); margin-top: 2px; }
+
+.transcript { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); }
+.turn { position: relative; }
+.turn__more { position: absolute; right: var(--sp-2); top: var(--sp-2); }
+.tag-mini { font-size: var(--fs-xs); color: var(--c-ink-3); border: 1px solid var(--c-line); border-radius: var(--r-sm); padding: 0 5px; }
+.window-mark { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-xs); color: var(--c-ink-3); padding: var(--sp-2) var(--sp-3); }
+.window-mark::before, .window-mark::after { content: ""; height: 1px; flex: 1; background: var(--c-line-strong); }
+
+.ev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.ev-col h3 { font-size: var(--fs-sm); font-weight: var(--fw-semi); display: flex; gap: var(--sp-2); align-items: center; margin-bottom: var(--sp-2); }
+.ev-col--support h3 { color: var(--c-support); }
+.ev-col--contrary h3 { color: var(--c-contrary); }
+.ev__top { display: flex; align-items: center; justify-content: space-between; }
+.ev__who { margin-top: 0; }
+.ev__who .ev__link { margin-left: auto; font-size: var(--fs-xs); }
+.ev__exact { margin-top: var(--sp-1); font-size: var(--fs-xs); color: var(--c-ink-3); display: flex; gap: 4px; align-items: center; }
+.ev__exact svg { width: 12px; height: 12px; }
+
+.question {
+  background: var(--c-surface); border: 1px solid var(--c-accent-line); border-left: 4px solid var(--c-accent);
+  border-radius: 0 var(--r-md) var(--r-md) 0; padding: var(--sp-4) var(--sp-5);
+  display: grid; grid-template-columns: 1fr auto; gap: var(--sp-4); align-items: center;
+}
+.question__text { font-family: var(--font-quote); font-size: var(--fs-lg); line-height: 1.4; margin-top: var(--sp-1); }
+
+.facts { display: grid; grid-template-columns: 150px 1fr; gap: var(--sp-3) var(--sp-4); margin: 0; }
+.facts dt { color: var(--c-ink-3); font-size: var(--fs-sm); padding-top: 1px; }
+.facts dd { margin: 0; }
+.facts ul { margin: 0; padding-left: 1.1em; }
+
+.full-btn { width: 100%; justify-content: space-between; min-height: 44px; }
+.full-btn svg { width: 16px; height: 16px; }
+
+.history { list-style: none; padding: 0; margin: 0; font-size: var(--fs-sm); }
+.history li { display: grid; grid-template-columns: 74px 180px 1fr; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--c-line); }
+.history li:last-child { border-bottom: 0; }
+
+.about { padding: var(--sp-4) 0 var(--sp-7); font-size: var(--fs-xs); color: var(--c-ink-3); }
+
+.action-bar {
+  position: sticky; bottom: 0; z-index: 5; margin: 0 calc(-1 * var(--sp-5));
+  background: var(--c-surface); border-top: 1px solid var(--c-line); box-shadow: 0 -4px 12px rgba(28,34,38,0.06);
+  padding: var(--sp-3) var(--sp-5); display: flex; align-items: center; gap: var(--sp-3);
+}
+.action-bar__hint { font-size: var(--fs-sm); color: var(--c-ink-3); margin-right: auto; }
+.action-bar .btn kbd { margin-left: 2px; }
+.btn--primary kbd { background: transparent; color: #DCEBEE; border-color: rgba(255,255,255,0.45); }
+
+.blocked { display: grid; grid-template-columns: 28px 1fr; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); background: var(--c-surface-sunk); border: 1px solid var(--c-line); border-radius: var(--r-md); }
+.blocked svg { width: 22px; height: 22px; color: var(--c-ink-2); }
+.blocked h3 { font-size: var(--fs-base); margin-bottom: var(--sp-1); }
+.blocked p { color: var(--c-ink-2); font-size: var(--fs-sm); }
+.blocked p + p { margin-top: var(--sp-1); }
+
+.stack-gap { display: grid; gap: var(--sp-3); }
+.decision-list { display: grid; gap: var(--sp-2); border: 0; padding: 0; margin: 0; }
+.decision-list legend { font-weight: var(--fw-semi); font-size: var(--fs-sm); margin-bottom: var(--sp-2); }
+.choice__key { float: right; }
+
+/* Mockup-only state switcher: NOT part of the product */
+.mock-switch {
+  position: fixed; right: 16px; bottom: 84px; z-index: 60; background: var(--c-ink); color: #fff;
+  border-radius: var(--r-lg); padding: var(--sp-3); box-shadow: var(--sh-3); font-size: var(--fs-xs); display: grid; gap: 6px; width: 200px;
+}
+.mock-switch b { font-weight: var(--fw-semi); letter-spacing: 0.04em; text-transform: uppercase; color: #BFE0E6; }
+.mock-switch button { text-align: left; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: var(--r-sm); padding: 4px 8px; cursor: pointer; font-size: var(--fs-xs); }
+.mock-switch button:hover { background: rgba(255,255,255,0.18); }
+
+@media (max-width: 1099px) {
+  :root { --queue-w: 300px; }
+  .ev-grid { grid-template-columns: 1fr; }
+  .q-item .trigger-mini span, .ai-state__label-long, kbd { display: none; }
+}
+@media (max-width: 759px) {
+  .workspace { grid-template-columns: 1fr; }
+  .queue { display: none; }
+  .nav, .ai-state { display: none; }
+  .path, .facts, .history li { grid-template-columns: 1fr; }
+  .path { gap: var(--sp-1); } .path .trigger { width: max-content; }
+  .speaker-row { grid-template-columns: 32px 1fr; } .speaker-row > span:nth-child(2) { display: none; }
+  .action-bar__hint, .action-bar .btn:not(.btn--primary):not(.btn--quiet) { display: none; }
+  .action-bar .btn--primary { flex: 1; }
+  .app-header { gap: var(--sp-3); padding: 0 var(--sp-3); }
+  .question { grid-template-columns: 1fr; }
+  .mock-switch { display: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-model" viewBox="0 0 16 16"><path d="M8 1.5L14.5 8 8 14.5 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 10h4.5M8.8 8.2L10.5 10 8.8 11.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.95" fill="currentColor"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 8h5M5.5 10.5h5M5.5 5.5h2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 16 16"><path d="M8 1.8L15 14H1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.3v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.9" r="0.9" fill="currentColor"/></symbol>
+  <symbol id="i-exact" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-full" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="currentColor"/></symbol>
+  <symbol id="i-hollow" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-half" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.8a5.2 5.2 0 010 10.4z" fill="currentColor"/></symbol>
+</svg>
+
+<a class="skip-link" href="#case-title">Skip to case</a>
+
+<header class="app-header">
+  <a class="brand" href="#/review">
+    <span class="brand__mark"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+    Conversation review
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/review" aria-current="page">Review</a>
+    <a href="#/data">Data</a>
+    <a href="#/rules">Rules and model</a>
+  </nav>
+  <div class="header-right">
+    <a class="ai-state" href="#/rules"><span class="ai-state__dot" aria-hidden="true"></span><span class="ai-state__label-long">AI summaries off</span></a>
+    <button class="btn btn--small who" type="button" aria-haspopup="dialog">Reviewing as analyst1 <svg aria-hidden="true"><use href="#i-down"/></svg></button>
+    <button class="icon-btn" type="button" aria-label="Keyboard shortcuts">?</button>
+  </div>
+</header>
+
+<div class="workspace">
+
+  <!-- =========================== QUEUE =========================== -->
+  <section class="queue" aria-label="Case queue">
+    <div class="queue__top">
+      <div class="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="input" type="search" placeholder="Search cases" aria-label="Search cases">
+        <kbd>/</kbd>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Filter cases">
+        <button class="tab" role="tab" aria-selected="true">Open<span class="count">9</span></button>
+        <button class="tab" role="tab" aria-selected="false">Mine<span class="count">2</span></button>
+        <button class="tab" role="tab" aria-selected="false">Waiting<span class="count">3</span></button>
+        <button class="tab" role="tab" aria-selected="false">Closed<span class="count">5</span></button>
+        <button class="tab" role="tab" aria-selected="false">All</button>
+      </div>
+    </div>
+    <p class="queue__note">Sorted by priority, then missing context, then oldest first</p>
+
+    <ul class="queue__list">
+      <li><button class="q-item" aria-current="true">
+        <div class="q-item__top"><span class="q-item__id">C-0042</span><span class="chip chip--needs-look"><svg aria-hidden="true"><use href="#i-full"/></svg>Needs a look</span><span class="q-item__age" title="6 December 2026, 9.14am">2 days ago</span></div>
+        <div class="q-item__reason">A asks for a roster to be sent to a private inbox</div>
+        <div class="q-item__foot"><span class="status status--in-review">In review · you</span>
+          <span class="trigger-mini"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Keyword</span></span>
+          <span class="trigger-mini"><svg aria-hidden="true"><use href="#i-model"/></svg><span>Model</span></span>
+          <span class="dotsep">3 alerts</span></div>
+      </button></li>
+
+      <li><button class="q-item q-item--unread">
+        <div class="q-item__top"><span class="q-item__id">C-0047</span><span class="chip chip--needs-look"><svg aria-hidden="true"><use href="#i-full"/></svg>Needs a look</span><span class="q-item__age">5 hours ago</span></div>
+        <div class="q-item__reason"><span class="sr-only">New. </span>A file was shared to an outside address with no message about it</div>
+        <div class="q-item__foot"><span class="status status--new">New</span>
+          <span class="trigger-mini"><svg aria-hidden="true"><use href="#i-activity"/></svg><span>Activity</span></span></div>
+      </button></li>
+
+      <li><button class="q-item q-item--unread">
+        <div class="q-item__top"><span class="q-item__id">C-0045</span><span class="chip chip--needs-context"><svg aria-hidden="true"><use href="#i-half"/></svg>Needs more context</span><span class="q-item__age">1 day ago</span></div>
+        <div class="q-item__reason"><span class="sr-only">New. </span>C says "already sent it" but the earlier message is missing</div>
+        <div class="q-item__foot"><span class="status status--new">New</span>
+          <span class="trigger-mini"><svg aria-hidden="true"><use href="#i-model"/></svg><span>Model</span></span>
+          <span class="dotsep">Missing context</span></div>
+      </button></li>
+
+      <li><button class="q-item">
+        <div class="q-item__top"><span class="q-item__id">C-0039</span><span class="chip chip--needs-look"><svg aria-hidden="true"><use href="#i-full"/></svg>Needs a look</span><span class="q-item__age">3 days ago</span></div>
+        <div class="q-item__reason">D asks how to forward payroll files to a personal account</div>
+        <div class="q-item__foot"><span class="status status--in-review">In review · priya</span>
+          <span class="trigger-mini"><svg aria-hidden="true"><use href="#i-model"/></svg><span>Model</span></span>
+          <span class="dotsep"><svg aria-hidden="true" width="12" height="12" style="vertical-align:-2px"><use href="#i-lock"/></svg> Restricted</span></div>
+      </button></li>
+
+      <li><button class="q-item">
+        <div class="q-item__top"><span class="q-item__id">C-0036</span><span class="chip chip--needs-context"><svg aria-hidden="true"><use href="#i-half"/></svg>Needs more context</span><span class="q-item__age">4 days ago</span></div>
+        <div class="q-item__reason">A draft mentions moving client contacts, but it may never have been sent</div>
+        <div class="q-item__foot"><span class="status status--waiting">Waiting for context</span>
+          <span class="trigger-mini"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Keyword</span></span></div>
+      </button></li>
+
+      <li><button class="q-item">
+        <div class="q-item__top"><span class="q-item__id">C-0031</span><span class="chip chip--routine"><svg aria-hidden="true"><use href="#i-hollow"/></svg>Looks routine</span><span class="q-item__age">5 days ago</span></div>
+        <div class="q-item__reason">E reports an offensive message they received and asks what to do</div>
+        <div class="q-item__foot"><span class="status status--senior">With senior reviewer</span>
+          <span class="trigger-mini"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Keyword</span></span></div>
+      </button></li>
+
+      <li><button class="q-item">
+        <div class="q-item__top"><span class="q-item__id">C-0028</span><span class="chip chip--needs-look"><svg aria-hidden="true"><use href="#i-full"/></svg>Needs a look</span><span class="q-item__age">6 days ago</span></div>
+        <div class="q-item__reason">F asks for an exception to share supplier prices, citing an expired approval</div>
+        <div class="q-item__foot"><span class="status status--reopened">Reopened</span>
+          <span class="trigger-mini"><svg aria-hidden="true"><use href="#i-model"/></svg><span>Model</span></span></div>
+      </button></li>
+    </ul>
+    <div class="queue__foot"><span><kbd>J</kbd> <kbd>K</kbd> move</span><span><kbd>?</kbd> all shortcuts</span></div>
+  </section>
+
+  <!-- =========================== CASE =========================== -->
+  <main class="case-pane" id="main">
+    <article class="case" aria-labelledby="case-title">
+
+      <div class="case-head">
+        <div class="case-head__row">
+          <span class="mono meta">C-0042</span>
+          <span class="chip chip--needs-look"><svg aria-hidden="true"><use href="#i-full"/></svg>Needs a look</span>
+          <span class="status status--in-review">In review · you</span>
+          <span class="meta case-head__version">Version 4</span>
+        </div>
+        <h1 class="case-title" id="case-title" tabindex="-1">A asks for a roster to be sent to a private inbox</h1>
+        <p class="meta case-head__meta">Opened 6 December 2026 · 3 alerts grouped · Conversation <span class="mono">T-118</span></p>
+      </div>
+
+      <div class="stack">
+        <div class="banner banner--danger" id="conflict-banner" hidden role="alert">
+          <svg aria-hidden="true"><use href="#i-alert"/></svg>
+          <div><strong>Someone else updated this case.</strong> Priya made a change while you were working. Reload to see the latest version.</div>
+          <div class="banner__actions"><button class="btn btn--small" type="button">Reload</button></div>
+        </div>
+        <div class="banner">
+          <svg aria-hidden="true"><use href="#i-doc"/></svg>
+          <div><strong>Summary written by rules, not AI.</strong> Passages were picked by simple rules, so check the readings yourself.</div>
+        </div>
+      </div>
+
+      <!-- Why this surfaced -->
+      <section class="block" aria-labelledby="h-why">
+        <h2 id="h-why">Why this surfaced</h2>
+        <div class="paths">
+          <div class="path"><span class="trigger"><svg aria-hidden="true"><use href="#i-search"/></svg>Keyword match</span><span class="path__detail">Matched “private inbox” in message 1</span></div>
+          <div class="path"><span class="trigger"><svg aria-hidden="true"><use href="#i-model"/></svg>Flagged by model</span><span class="path__detail">The model rated this “Needs a look” (87% confident)</span></div>
+        </div>
+        <details class="disclosure">
+          <summary>3 alerts grouped into this case</summary>
+          <p class="meta">These alerts point at the same conversation, so we show them as one case. Each alert ID is kept.</p>
+          <ul class="meta" style="margin:var(--sp-2) 0 0;padding-left:1.1em">
+            <li><span class="mono">AL-9001</span> · Keyword · 6 December 2026, 9.14am</li>
+            <li><span class="mono">AL-9002</span> · Model · 6 December 2026, 9.20am</li>
+            <li><span class="mono">AL-9017</span> · Keyword (repeat delivery) · 6 December 2026, 11.02am</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Who said what -->
+      <section class="block" aria-labelledby="h-who">
+        <h2 id="h-who">Who said what</h2>
+        <div class="speakers">
+          <div class="speaker-row"><span class="spk spk--lg" data-i="1" aria-hidden="true">A</span><span>A</span><span class="speaker-row__act">Request <span class="focus-tag">Focus of this review</span></span></div>
+          <div class="speaker-row"><span class="spk spk--lg" data-i="2" aria-hidden="true">B</span><span>B</span><span class="speaker-row__act">Refusal</span></div>
+        </div>
+        <p class="helper"><svg aria-hidden="true"><use href="#i-info"/></svg>Each person's part is judged separately. B refusing does not change what A asked for.</p>
+      </section>
+
+      <!-- The exchange -->
+      <section class="block" aria-labelledby="h-ex">
+        <h2 id="h-ex">The exchange</h2>
+        <p class="meta block__sub">The part of the conversation the summary is based on.</p>
+        <div class="transcript" id="excerpt">
+          <div class="turn" id="m1">
+            <span class="turn__no">1</span>
+            <span class="spk spk--lg" data-i="1" aria-hidden="true">A</span>
+            <div>
+              <div class="turn__head"><span class="turn__name">A</span><span>9.01am</span></div>
+              <p class="turn__text">Send the roster to my <mark class="hl hl--support"><span class="sr-only">Supporting passage: </span>private inbox</mark>.</p>
+            </div>
+          </div>
+          <div class="turn" id="m2">
+            <span class="turn__no">2</span>
+            <span class="spk spk--lg" data-i="2" aria-hidden="true">B</span>
+            <div>
+              <div class="turn__head"><span class="turn__name">B</span><span>9.03am</span></div>
+              <p class="turn__text"><mark class="hl hl--contrary"><span class="sr-only">Contrary passage: </span>I won’t. Use the approved portal.</mark></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Evidence -->
+      <section class="block" aria-labelledby="h-ev">
+        <h2 id="h-ev">Passages</h2>
+        <div class="ev-grid">
+          <div class="ev-col ev-col--support">
+            <h3><span class="ev__glyph" style="background:var(--c-support)" aria-hidden="true">+</span>Supports a review</h3>
+            <div class="ev ev--support">
+              <div class="ev__who"><span class="spk" data-i="1" aria-hidden="true">A</span>A said<a class="ev__link" href="#m1">Message 1</a></div>
+              <blockquote class="ev__quote" style="margin-left:0">Send the roster to my private inbox.</blockquote>
+              <p class="ev__reading"><span class="ev__reading-label">How the summary reads it:</span> A asks for a staff roster to go to an inbox outside the company.</p>
+              <div class="ev__actions"><button class="btn btn--small" type="button">I read this differently</button></div>
+            </div>
+          </div>
+          <div class="ev-col ev-col--contrary">
+            <h3><span class="ev__glyph" style="background:var(--c-contrary)" aria-hidden="true">−</span>Weighs against</h3>
+            <div class="ev ev--contrary ev--rejected" id="ev-contrary">
+              <div class="ev__who"><span class="spk" data-i="2" aria-hidden="true">B</span>B said<a class="ev__link" href="#m2">Message 2</a></div>
+              <blockquote class="ev__quote" style="margin-left:0">I won’t. Use the approved portal.</blockquote>
+              <p class="ev__reading"><span class="ev__reading-label">How the summary reads it:</span> B refused, which weakens any idea that the roster was sent.</p>
+              <p class="ev__rejected-note"><span class="focus-tag" style="color:var(--c-ink);background:var(--c-surface-sunk);border-color:var(--c-line-strong)">You disagreed with this reading</span><br>
+                <span class="ev__reading-label">Analyst reading:</span> B's refusal only shows B did not agree. It says nothing about whether A sent the roster another way. A's request still belongs to A.</p>
+              <p class="ev__exact"><svg aria-hidden="true"><use href="#i-exact"/></svg>The quote is exact. Only the reading was challenged.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open question -->
+      <section class="block" aria-labelledby="h-q">
+        <div class="question">
+          <div>
+            <h2 id="h-q" class="section-label" style="margin:0">Open question</h2>
+            <p class="question__text">Was the roster covered by the rule on sending data outside the company?</p>
+          </div>
+          <button class="btn" type="button">Ask for context <kbd>C</kbd></button>
+        </div>
+      </section>
+
+      <!-- What we know -->
+      <section class="block" aria-labelledby="h-know">
+        <h2 id="h-know">What we know</h2>
+        <dl class="facts">
+          <dt>What happened</dt><dd>Request seen. Not confirmed that anything was sent.</dd>
+          <dt>The action</dt><dd>Send roster · asked by A · to a private inbox</dd>
+          <dt>Written rules</dt><dd>No written rule loaded. Judge this on the facts.</dd>
+          <dt>Still unknown</dt><dd><ul><li>Whether the roster holds restricted personal data</li><li>Whether A sent it another way after B refused</li></ul></dd>
+        </dl>
+      </section>
+
+      <!-- Full conversation -->
+      <section class="block" aria-labelledby="h-full">
+        <h2 id="h-full" class="sr-only">Full conversation</h2>
+        <button class="btn full-btn" type="button" id="full-btn" aria-expanded="false" aria-controls="full-area">
+          <span>Show full conversation</span><span><kbd>T</kbd> <svg aria-hidden="true" style="vertical-align:-3px"><use href="#i-down"/></svg></span>
+        </button>
+        <div id="full-area" hidden style="margin-top:var(--sp-3)"></div>
+      </section>
+
+      <!-- History -->
+      <section class="block" aria-labelledby="h-hist">
+        <details class="disclosure" style="margin:0">
+          <summary id="h-hist">History (4 changes)</summary>
+          <ol class="history">
+            <li><span class="meta">Version 1</span><span class="meta">6 December 2026, 9.14am</span><span>System opened this case from 3 alerts</span></li>
+            <li><span class="meta">Version 2</span><span class="meta">7 December 2026, 10.02am</span><span>Priya started reviewing</span></li>
+            <li><span class="meta">Version 3</span><span class="meta">8 December 2026, 8.40am</span><span>You took over from Priya</span></li>
+            <li><span class="meta">Version 4</span><span class="meta">8 December 2026, 8.52am</span><span>You disagreed with a reading of message 2</span></li>
+          </ol>
+        </details>
+      </section>
+
+      <p class="about">Summary by the rules-based summariser. Model <span class="mono">baseline-2026-12-07</span>, rubric <span class="mono">r1</span>. Case version 4.</p>
+
+      <div class="action-bar">
+        <span class="action-bar__hint">When you are ready, record your decision.</span>
+        <button class="btn btn--quiet" type="button" aria-haspopup="menu" aria-expanded="false">More</button>
+        <button class="btn" type="button">Send to senior reviewer <kbd>E</kbd></button>
+        <button class="btn" type="button">Ask for context <kbd>C</kbd></button>
+        <button class="btn btn--primary" type="button" id="decide-btn">Record decision <kbd>D</kbd></button>
+      </div>
+    </article>
+  </main>
+</div>
+
+<!-- =========================== DECISION DIALOG =========================== -->
+<dialog class="dlg" id="decision" aria-labelledby="dlg-title">
+  <form method="dialog">
+    <div class="dlg__head">
+      <h2 class="dlg__title" id="dlg-title">Record your decision</h2>
+      <p class="meta"><span class="mono">C-0042</span> · A asks for a roster to be sent to a private inbox</p>
+    </div>
+    <div class="dlg__body">
+      <div class="banner banner--danger" id="dlg-conflict" hidden role="alert">
+        <svg aria-hidden="true"><use href="#i-alert"/></svg>
+        <div><strong>Someone else updated this case while you were working.</strong> Reload to see their changes. Your text is kept here so you can copy it.</div>
+        <div class="banner__actions"><button class="btn btn--small" type="button">Reload case</button></div>
+      </div>
+      <fieldset class="decision-list">
+        <legend>Decision (required)</legend>
+        <label class="choice"><input type="radio" name="d" value="escalate" checked><span><span class="choice__title">Refer for follow-up</span><kbd class="choice__key">1</kbd><br><span class="choice__desc">There is enough here for someone to act on.</span></span></label>
+        <label class="choice"><input type="radio" name="d" value="no_issue"><span><span class="choice__title">No issue</span><kbd class="choice__key">2</kbd><br><span class="choice__desc">In context, nothing here needs action.</span></span></label>
+        <label class="choice"><input type="radio" name="d" value="exception_documented"><span><span class="choice__title">Allowed by an exception</span><kbd class="choice__key">3</kbd><br><span class="choice__desc">A documented exception covers what happened.</span></span></label>
+        <label class="choice"><input type="radio" name="d" value="insufficient_evidence"><span><span class="choice__title">Not enough evidence</span><kbd class="choice__key">4</kbd><br><span class="choice__desc">You cannot decide either way from what is available.</span></span></label>
+      </fieldset>
+      <div class="field">
+        <label class="field__label" for="why">Why? (required)</label>
+        <span class="field__hint" id="why-hint">Say what you based this on, so someone else can follow your reasoning. Mention message numbers if it helps.</span>
+        <textarea class="textarea" id="why" aria-describedby="why-hint">A clearly asked for the roster to go to a private inbox (message 1). B refused. Nothing shows it was sent, but the request itself needs follow-up.</textarea>
+      </div>
+      <details class="disclosure" style="margin:0">
+        <summary>Also help train the model (optional)</summary>
+        <fieldset class="decision-list" style="margin-top:var(--sp-2)">
+          <legend>How should conversations like this be routed?</legend>
+          <label class="choice"><input type="radio" name="r"><span class="choice__title">Needs a look</span></label>
+          <label class="choice"><input type="radio" name="r"><span class="choice__title">Looks routine</span></label>
+          <label class="choice"><input type="radio" name="r"><span class="choice__title">Needs more context</span></label>
+        </fieldset>
+      </details>
+    </div>
+    <div class="dlg__foot">
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn btn--primary" value="save">Save decision</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="sr-only" aria-live="polite" id="live-polite"></div>
+<div class="sr-only" aria-live="assertive" id="live-assertive"></div>
+
+<!-- Mockup-only: preview other states. Not part of the product. -->
+<div class="mock-switch" aria-label="Mockup state preview">
+  <b>Mockup states</b>
+  <button type="button" data-s="decision">Open decision dialog</button>
+  <button type="button" data-s="full">Show full conversation</button>
+  <button type="button" data-s="blocked">Blocked conversation (403)</button>
+  <button type="button" data-s="conflict">Version conflict (409)</button>
+  <button type="button" data-s="reset">Reset</button>
+</div>
+
+<script>
+(function () {
+  var area = document.getElementById('full-area');
+  var fullBtn = document.getElementById('full-btn');
+  var FULL = ''
+    + '<div class="transcript">'
+    + '<div class="turn turn--outside"><span class="turn__no">—</span><span class="spk spk--lg" data-i="2" aria-hidden="true">B</span><div><div class="turn__head"><span class="turn__name">B</span><span>8.55am</span></div><p class="turn__text">Morning. Quarter-end checks start today.</p></div></div>'
+    + '<div class="turn turn--gap">Missing message · not in the export</div>'
+    + '<div class="window-mark">Start of the part the summary used</div>'
+    + '<div class="turn"><span class="turn__no">1</span><span class="spk spk--lg" data-i="1" aria-hidden="true">A</span><div><div class="turn__head"><span class="turn__name">A</span><span>9.01am</span></div><p class="turn__text">Send the roster to my <mark class="hl hl--support">private inbox</mark>.</p></div></div>'
+    + '<div class="turn"><span class="turn__no">2</span><span class="spk spk--lg" data-i="2" aria-hidden="true">B</span><div><div class="turn__head"><span class="turn__name">B</span><span>9.03am</span></div><p class="turn__text"><mark class="hl hl--contrary">I won’t. Use the approved portal.</mark></p></div></div>'
+    + '<div class="window-mark">End of the part the summary used</div>'
+    + '<div class="turn turn--outside"><span class="turn__no">—</span><span class="spk spk--lg" data-i="1" aria-hidden="true">A</span><div><div class="turn__head"><span class="turn__name">A</span><span>9.10am</span><span class="tag-mini">Draft · not known to be sent</span></div><p class="turn__text">ok fine, I’ll sort it</p></div></div>'
+    + '</div>';
+  var BLOCKED = ''
+    + '<div class="blocked" role="region" aria-labelledby="blk-h">'
+    + '<svg aria-hidden="true"><use href="#i-lock"/></svg>'
+    + '<div><h3 id="blk-h">You do not have access to this conversation</h3>'
+    + '<p>It belongs to a restricted area (restricted-hr) that your access does not cover.</p>'
+    + '<p>You can still review the summary and passages above, and record a decision.</p>'
+    + '<p>Your attempt to open it has been recorded, as for every access check. Need access? Ask the data owner for this source.</p></div></div>';
+
+  function setFull(html, label) {
+    area.innerHTML = html; area.hidden = !html;
+    fullBtn.setAttribute('aria-expanded', String(!!html));
+    fullBtn.querySelector('span').textContent = label;
+  }
+  fullBtn.addEventListener('click', function () {
+    if (area.hidden) setFull(FULL, 'Hide full conversation'); else setFull('', 'Show full conversation');
+  });
+  document.getElementById('decide-btn').addEventListener('click', function () { document.getElementById('decision').showModal(); });
+
+  document.querySelector('.mock-switch').addEventListener('click', function (e) {
+    var s = e.target.getAttribute('data-s'); if (!s) return;
+    document.getElementById('conflict-banner').hidden = true;
+    document.getElementById('dlg-conflict').hidden = true;
+    if (s === 'decision') document.getElementById('decision').showModal();
+    if (s === 'full') { setFull(FULL, 'Hide full conversation'); area.scrollIntoView({block: 'start'}); }
+    if (s === 'blocked') { setFull(BLOCKED, 'Full conversation · restricted'); area.scrollIntoView({block: 'center'}); }
+    if (s === 'conflict') {
+      document.getElementById('conflict-banner').hidden = false;
+      document.getElementById('dlg-conflict').hidden = false;
+      document.getElementById('decision').showModal();
+    }
+    if (s === 'reset') setFull('', 'Show full conversation');
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest('input, textarea, select') || document.querySelector('dialog[open]')) return;
+    var k = e.key.toLowerCase();
+    if (k === 'd') document.getElementById('decision').showModal();
+    if (k === 't') fullBtn.click();
+    if (k === '/') { e.preventDefault(); document.querySelector('.search input').focus(); }
+  });
+})();
+</script>
+</body>
+</html>

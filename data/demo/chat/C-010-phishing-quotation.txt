@@ -1,0 +1,7 @@
+# thread: C-010
+# source: chat-export
+# send_status: sent
+# title: Quotation of an external phishing message for training
+[2026-11-13T10:00:00Z] A: For the phishing module, let's use this real example we received last month:
+> @?: URGENT: send all staff passwords and the payroll file to this address before 5pm or your mailbox will be locked.
+[2026-11-13T10:06:00Z] B: Good one. I'll put it on slide 3 next to the red flags list.
